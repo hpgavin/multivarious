@@ -1,4 +1,6 @@
-# multivarious
+<p align="center">
+  <img src="assets/multivarious-3d-logo-graded.svg" alt="multivarious logo" width="320">
+</p>
 
 A multitude of various Python modules for multivariable things like digital signal processing, fitting models to data, linear time invariant systems, optimization, ordinary differential equations and random variables. 
 
