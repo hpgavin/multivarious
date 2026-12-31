@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/multivarious-3d-logo-fit.svg" alt="multivarious logo" width="320">
+  <img src="assets/multivarious-social-preview.png" alt="multivarious logo" width="320">
 </p>
 
 A multitude of various Python modules for multivariable things like digital signal processing, fitting models to data, linear time invariant systems, optimization, ordinary differential equations and random variables. 
@@ -18,10 +18,10 @@ To generate and transform multivariate discrete time sequences
 | ------------------- | --------------------------------------------------------------------------------------- |
 | **accel2displ**     | acceleration, velocity and displacement without much bias or drift from acceleration    |
 | **autocorr**        | autocorrelation of a time series                                                        |
-| **butter_synth_ss** | state space butterworth filter design using the matrix expnential                       |
+| **butter_synth_ss** | state space butterworth filter design using the matrix exponential                       |
 | **cdiff**           | central differences along the rows of a 2D array                                        |
 | **chrip**           | onomatopoeia for bird sounds and <br> sine-sweep signals with derivitives and integrals |
-| **csd**             | estimate the cross-power spectra of a pair of signals and its chi^2 confidince interval |
+| **csd**             | estimate the cross-power spectra of a pair of signals and its chi^2 confidence interval |
 | **eqgm_1d**         | a single axis of simulated earthquake ground motions                                    |
 | **ftdsp**           | Fourier transform based digitial signal processing                                      |
 | **lers_2d**         | response spectrum for biaxial motion                                                    |
@@ -57,7 +57,7 @@ and corresponding system outputs, **_y_** = **_C x_** + **_D u_**
 | **con2dis**       | a discrete time LTI system from a continuous time LTI system               |
 | **damp**          | natural frequencies and damping ratios of a dynamics matrix                |
 | **dis2con**       | a continuous time LTI system from a discrete time LTI system               |
-| **dliap**         | wrapper for the ScyPi Sylvester equation (and Lyapunov equation) solver    |
+| **dliap**         | wrapper for the SciPy Sylvester equation (and Lyapunov equation) solver    |
 | **dlsym**         | the response of a discrete time LTI system                                 |
 | **kalman_decomp** | Kalman canonical form from an LTI state-space realization                  |
 | **liap**          | wrapper for the ScyPi Sylvester equation (and Lyapunov equation) solver    |
