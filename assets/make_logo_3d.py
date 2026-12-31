@@ -18,6 +18,7 @@ FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
 NAVY, WHITE, GRID = '#0E2240', '#FFFFFF', '#3E7CA6'
 MLINE, RED = '#5CE6F5', '#FF1A1A'               # M outline or band, simplexes
 FITLINE = '#D100B8'                            # fitted curve
+ODE = '#3DFF4E'                                # constrained trajectory
 BANDS  = ['#173760', '#2A9D9A', '#D6456B', '#F47C48', '#FFC145', '#FFF4DC']  # low to high
 LEVELS = [-1, 0.07, 0.27, 0.48, 0.69, 0.88, 9]
 
@@ -83,7 +84,7 @@ def fit_M(X, Y, size=1):
     h = 1.96*s                                               # 95 percent
     Yn = np.interp(Xn, X, Y)+NOISE*rng.normal(size=NNOISY)
     out  = f'<path d="{path(np.r_[X, X[::-1]], np.r_[Y-h, (Y+h)[::-1]], True)}" fill="{MLINE}"/>\n'
-    out += stroke(path(X[::2], Y[::2]), FITLINE, 5*size)
+    out += stroke(path(X[::2], Y[::2]), FITLINE, 8*size)
     for a, b in [*zip(Xe, np.interp(Xe, X, Y)), *zip(Xn, Yn)]:
         out += f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{5.5*size:.2f}" fill="{WHITE}"/>\n'
     return out
@@ -179,9 +180,9 @@ def svg(word=True, grade=False, mesh_step=0.25, mesh_lw=2.3, fit=False):
         u = np.linspace(0, 1, 1500); th = np.pi*(1.22+3.0*u); r = 0.72+1.5*u
         (m, sx, sy) = PEAKS[0]; x, y = m+r*sx*np.cos(th), r*sy*np.sin(th)
         d = runs(*v(x, y), v.seen(x, y))
-        b += stroke(d, WHITE, 7)+M                 # the M covers the ends, where the curve goes behind
+        b += stroke(d, ODE, 7)+M                 # the M covers the ends, where the curve goes behind
         X, Y = v(x, y)
-        b += f'<circle cx="{X[0]:.1f}" cy="{Y[0]:.1f}" r="11" fill="{WHITE}"/>\n'
+        b += f'<circle cx="{X[0]:.1f}" cy="{Y[0]:.1f}" r="11" fill="{ODE}"/>\n'
         # opt: Nelder-Mead simplexes, stopping once they gather at the peak
         tri, dots = '', ''
         for step, S in nelder_mead(SIMPLEX)[:NSHOW]:
