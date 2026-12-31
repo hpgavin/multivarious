@@ -4,10 +4,7 @@
 
 A multitude of various Python modules for multivariable things like digital signal processing, fitting models to data, linear time invariant systems, optimization, ordinary differential equations and random variables. 
 
-Multivarious offers transparent implementations of numerical methods for multivariate problems.
-The code is written to be read and learned from.
-Visualization tools are integrated to help interpret computed solutions.
-The methods and code in this repository stem from decades of undergraduate and graduate engineering instruction and research.  
+Multivarious offers transparent implementations of numerical methods for multivariate problems. The algorithms and code have evolved through decades of engineering teaching and research. Integrated visualization tools help interpret computed solutions. The code is written to be read.
 
 This repository is under development.  Updates to this README lead or lag the addition of code. 
 
