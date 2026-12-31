@@ -3,6 +3,7 @@
 multivarious 3D logo
   rvs : joint density of (X,Y), a mixture of two correlated Gaussians with unequal variances, seen as an "M"
   opt : Nelder-Mead simplexes climbing to the higher peak (computed on this surface)
+  fit : optionally, the "M" as a curve fit: data, fitted line, and a confidence band (gp_band)
   ode : a trajectory constrained to stay on the surface, spiralling around the left-hand peak
   dsp : a sine sweep (chirp) in the sky behind the peaks
 requires: numpy, fonttools, the rsvg-convert and convert (ImageMagick) commands, pypdf, and the Poppins Bold font
@@ -15,7 +16,8 @@ from fontTools.pens.transformPen import TransformPen
 
 FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
 NAVY, WHITE, GRID = '#0E2240', '#FFFFFF', '#3E7CA6'
-MLINE, RED = '#5CE6F5', '#FF1A1A'               # M outline, simplexes
+MLINE, RED = '#5CE6F5', '#FF1A1A'               # M outline or band, simplexes
+FITLINE = '#D100B8'                            # fitted curve
 BANDS  = ['#173760', '#2A9D9A', '#D6456B', '#F47C48', '#FFC145', '#FFF4DC']  # low to high
 LEVELS = [-1, 0.07, 0.27, 0.48, 0.69, 0.88, 9]
 
@@ -61,7 +63,32 @@ class View:
 def path(X, Y, close=False):
     return 'M'+' '.join(f'{a:.1f} {b:.1f}' for a, b in zip(X, Y))+('Z' if close else '')
 
-def surface(view, outline, grade=False):
+# the "M" as a Gaussian process fit; lengths are in drawing units, positions are fractions of its width
+EXACT  = [0.115, 0.43, 0.595, 0.89]             # noise-free data: the band closes to zero here
+NNOISY, NOISE, GP_SD, GP_LEN, SEED = 38, 42, 48, 80, 5
+
+def gp_band(X, Xd, sd):
+    """posterior standard deviation at X of a Gaussian process with data at Xd, noise std devs sd"""
+    K = lambda a, b: GP_SD**2*np.exp(-(a[:, None]-b[None, :])**2/(2*GP_LEN**2))
+    Ks = K(X, Xd)
+    v = GP_SD**2 - np.sum(Ks*np.linalg.solve(K(Xd, Xd)+np.diag(sd**2+1e-6), Ks.T).T, axis=1)
+    return np.sqrt(np.maximum(v, 0))
+
+def fit_M(X, Y, size=1):
+    """confidence band (measured vertically), fitted line, and data points; size scales line and points"""
+    rng, L = np.random.default_rng(SEED), X[-1]-X[0]
+    t = np.linspace(0.07, 0.93, NNOISY)+rng.uniform(-0.012, 0.012, NNOISY)
+    Xe, Xn = X[0]+L*np.array(EXACT), X[0]+L*t
+    s = gp_band(X, np.r_[Xe, Xn], np.r_[0*Xe, 0*Xn+NOISE])
+    h = 1.96*s                                               # 95 percent
+    Yn = np.interp(Xn, X, Y)+NOISE*rng.normal(size=NNOISY)
+    out  = f'<path d="{path(np.r_[X, X[::-1]], np.r_[Y-h, (Y+h)[::-1]], True)}" fill="{MLINE}"/>\n'
+    out += stroke(path(X[::2], Y[::2]), FITLINE, 5*size)
+    for a, b in [*zip(Xe, np.interp(Xe, X, Y)), *zip(Xn, Yn)]:
+        out += f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{5.5*size:.2f}" fill="{WHITE}"/>\n'
+    return out
+
+def surface(view, outline, grade=False, fit=False):
     """
     Paint the region above each elevation level, low to high.  Looking downward, a hidden
     point is always lower than whatever hides it, so this order gives exact visibility.
@@ -84,6 +111,7 @@ def surface(view, outline, grade=False):
         out += f'<path d="{d}" fill="{col}"/>\n'
     peak = Z.max(axis=1)                                     # the "M": skyline of the ridge
     top = np.where(Z >= 0.6*peak[:, None], S, 1e9).min(axis=1); k = peak > 0.045
+    if fit: return out, fit_M(Xs[k], top[k], float(fit))
     return out, stroke(path(Xs[k][::2], top[k][::2]), MLINE, outline)
 
 def runs(X, Y, keep):
@@ -129,10 +157,10 @@ def text(s, width, cx, base):
         gs[cm[ord(c)]].draw(TransformPen(pen, (k, 0, 0, -k, x, base))); x += a*k
     return pen.getCommands()
 
-def svg(word=True, grade=False, mesh_step=0.25, mesh_lw=2.3):
+def svg(word=True, grade=False, mesh_step=0.25, mesh_lw=2.3, fit=False):
     R = 480
     v = View(500, 610, 218, 412) if word else View(500, 725, 250, 545)
-    b, M = surface(v, 16 if word else 28, grade)
+    b, M = surface(v, 16 if word else 28, grade, fit)
     if not word: b += M
     if word:                                        # dsp: tapered chirp, behind the surface
         u = np.linspace(0, 1, 1500)
@@ -170,14 +198,14 @@ def svg(word=True, grade=False, mesh_step=0.25, mesh_lw=2.3):
 {b}</g>
 </svg>'''
 
-def sticker(cut=50.8, bleed=3.175, art=0.94):
+def sticker(cut=50.8, bleed=3.175, art=0.94, fit=False):
     """
     print file for a round sticker: sizes in mm (2 inch cut, 1/8 inch bleed), navy runs past the cut by the bleed.
     art < 1 shrinks the artwork inside the cut line to allow for a slightly off-center cut.
     The mesh is coarser and heavier than in the logo, so that it prints cleanly when small.
     """
     page = round(cut+2*bleed, 3); u = 1000/cut; p = page*u          # u: drawing units per mm
-    body = svg(True, True, mesh_step=0.4, mesh_lw=4.0)
+    body = svg(True, True, mesh_step=0.4, mesh_lw=4.0, fit=fit)
     body = body[body.index('<defs>'):body.rindex('</svg>')]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{page}mm" height="{page}mm" viewBox="{500-p/2:.2f} {500-p/2:.2f} {p:.2f} {p:.2f}">
 <title>multivarious sticker, {cut:g} mm cut, {bleed:g} mm bleed</title>
@@ -190,13 +218,16 @@ if __name__ == '__main__':
                        ('multivarious-3d-logo-graded', True, True), ('multivarious-3d-icon-graded', False, True)):
         open(name+'.svg', 'w').write(svg(w, g))
         subprocess.run(['rsvg-convert', '-w', '2400', name+'.svg', '-o', name+'.png'], check=True)
-    name = 'multivarious-sticker-2in-print'
-    open(name+'.svg', 'w').write(sticker())
-    subprocess.run(['rsvg-convert', '-f', 'pdf', name+'.svg', '-o', name+'.pdf'], check=True)
-    subprocess.run(['rsvg-convert', '-d', '1200', '-p', '1200', name+'.svg', '-o', name+'.png'], check=True)
-    subprocess.run(['convert', name+'.png', '-units', 'PixelsPerInch', '-density', '1200', name+'.png'], check=True)
+    name = 'multivarious-3d-logo-fit'                        # the "M" as a curve fit
+    open(name+'.svg', 'w').write(svg(True, True, mesh_step=0.4, mesh_lw=4.0, fit=1.3))
+    subprocess.run(['rsvg-convert', '-w', '2400', name+'.svg', '-o', name+'.png'], check=True)
     from pypdf import PdfReader, PdfWriter              # record the cut size in the PDF
     from pypdf.generic import RectangleObject
-    w = PdfWriter(clone_from=PdfReader(name+'.pdf')); pg = w.pages[0]
-    b = 3.175*72/25.4; W, H = float(pg.mediabox.width), float(pg.mediabox.height)
-    pg.trimbox = RectangleObject((b, b, W-b, H-b)); w.write(name+'.pdf')
+    for name, f in (('multivarious-sticker-2in-print', False), ('multivarious-sticker-2in-fit-print', 1.3)):
+        open(name+'.svg', 'w').write(sticker(fit=f))
+        subprocess.run(['rsvg-convert', '-f', 'pdf', name+'.svg', '-o', name+'.pdf'], check=True)
+        subprocess.run(['rsvg-convert', '-d', '1200', '-p', '1200', name+'.svg', '-o', name+'.png'], check=True)
+        subprocess.run(['convert', name+'.png', '-units', 'PixelsPerInch', '-density', '1200', name+'.png'], check=True)
+        w = PdfWriter(clone_from=PdfReader(name+'.pdf')); pg = w.pages[0]
+        b = 3.175*72/25.4; W, H = float(pg.mediabox.width), float(pg.mediabox.height)
+        pg.trimbox = RectangleObject((b, b, W-b, H-b)); w.write(name+'.pdf')
