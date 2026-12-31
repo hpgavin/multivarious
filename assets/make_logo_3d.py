@@ -20,7 +20,7 @@ FONT = os.path.expanduser('~/.local/share/fonts/Poppins-Bold.ttf')
 NAVY, WHITE, GRID = '#0E2240', '#FFFFFF', '#3E7CA6'
 MLINE, RED = '#5CE6F5', '#FF1A1A'               # M outline or band, simplexes
 FITLINE = '#D100B8'                            # fitted curve
-ODE = '#ECEC13' # '#3DFF4E'                                # constrained trajectory
+ODE = '#ECE113' # '#3DFF4E'                                # constrained trajectory
 BANDS  = ['#173760', '#2A9D9A', '#D6456B', '#F47C48', '#FFC145', '#FFF4DC']  # low to high
 LEVELS = [-1, 0.07, 0.27, 0.48, 0.69, 0.88, 9]
 
