@@ -10,7 +10,7 @@ Multivarious is an integrated collection of interpretable Python implementations
 
 The algorithms and code have evolved over decades in support of engineering teaching and research.  The code is written to be read.
 
-This repository is under development.  Updates to this README lead or lag the addition of code. 
+This repository is continuously improving and expanding.  Updates to this README may lead or lag the revision and addition of code. 
 
 Stay tuned and keep pulling!!! 
 
