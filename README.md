@@ -6,7 +6,7 @@ What tools does your question need?
 
 Complex problems are easier to solve with tools that are designed to work well together. 
 
-Multivarious is an integrated collection of interpretable Python implementations of numerical methods for multivariate computing and data visualization.   The modules cover optimization, curve fitting, random variables, signal processing, linear systems, and differential equations.
+Multivarious is an integrated collection of interpretable implementations of numerical methods for multivariate computing and data visualization.   The modules cover optimization, curve fitting, random variables, signal processing, linear systems, and differential equations.
 
 The algorithms and code have evolved over decades in support of engineering teaching and research.  The code is written to be read.
 
