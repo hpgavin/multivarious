@@ -9,7 +9,7 @@ Integrated and interoperable tools can provide a robust framework, enabling clea
 
 The algorithms and code have evolved over decades to support engineering teaching and research. The code is written to be read.
 
-This repository is continuously improving and expanding. Please note that updates to this README may lead or lag behind the revision and addition of code.
+This repository is continuously improving and expanding. Please note that updates to this README may lead or lag behind the revision or addition of code.
 
 Stay tuned and keep pulling!!! 
 
