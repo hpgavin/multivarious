@@ -14,7 +14,7 @@ This repository is continuously improving and expanding.  Updates to this README
 
 Stay tuned and keep pulling!!! 
 
-## dsp . digitial signal processing
+## [dsp](https://github.com/hpgavin/multivarious/tree/main/multivarious/dsp) . digitial signal processing
 
 To generate and transform multivariate discrete time sequences 
 
@@ -22,7 +22,7 @@ To generate and transform multivariate discrete time sequences
 | ------------------- | --------------------------------------------------------------------------------------- |
 | **accel2displ**     | acceleration, velocity and displacement without much bias or drift from acceleration    |
 | **autocorr**        | autocorrelation of a time series                                                        |
-| **butter_synth_ss** | state space butterworth filter design using the matrix exponential                       |
+| **butter_synth_ss** | state space butterworth filter design using the matrix exponential                      |
 | **cdiff**           | central differences along the rows of a 2D array                                        |
 | **chrip**           | onomatopoeia for bird sounds and <br> sine-sweep signals with derivitives and integrals |
 | **csd**             | estimate the cross-power spectra of a pair of signals and its chi^2 confidence interval |
@@ -32,7 +32,7 @@ To generate and transform multivariate discrete time sequences
 | **psd**             | estimate the auto-power spectral density of a signal and its chi^2 confidence interval  |
 | **taper**           | taper the ends of the rows of a 2D array - Planck or Tukey windows                      |
 
-## fit . fit mathematical models to data
+## [fit](https://github.com/hpgavin/multivarious/tree/main/multivarious/fit) . fit mathematical models to data
 
 To fit linear and nonlinear multi-variate mathematical models to multi-dimensional data sets
 
@@ -45,7 +45,7 @@ To fit linear and nonlinear multi-variate mathematical models to multi-dimension
 | **polynomial** | power polynomial curve fitting with arbitrary exponents                |
 | **prony**      | Prony function curve fitting with l_1 regularization                   |
 
-## lti . linear time invariant systems
+## [lti](https://github.com/hpgavin/multivarious/tree/main/multivarious/lti) .  linear time invariant systems
 
 To analyze and transform linear time invariant systems defined by 
 linear differential equations, _d_**_x_**/_dt_ = **_A x_**(_t_) + **_B u_**(_t_)
@@ -73,7 +73,7 @@ and corresponding system outputs, **_y_** = **_C x_** + **_D u_**
 | **sys_zero**      | MIMO system, invariant, transmissions, and decoupling zeros from (A,B,C,D) |
 | **wiener_filter** | Markov parameters from time series: identification and simulation          |
 
-## ode . ordinary differential equations
+## [ode](https://github.com/hpgavin/multivarious/tree/main/multivarious/ode) . ordinary differential equations
 
 To solve systems of ordinary differential equations _d_**_x_**/_dt_ = _f_(_t_,**_x_**,**_u_**,_c_) where 
 _t_ is time, **_x_** is a state vector, **_u_** is a time series of exogeneous inputs, and _c_ contains a set of system constants. 
@@ -85,7 +85,7 @@ _t_ is time, **_x_** is a state vector, **_u_** is a time series of exogeneous i
 | **ode4ucc**  | ODE solution via a fixed-time step, 4th order method, and constraint correction                     |
 | **ode45ucc** | ODE solution via the adaptive time step, 4th-5th method by Cash and Karp, and constraint correction |
 
-## opt . optimization
+## [opt](https://github.com/hpgavin/multivarious/tree/main/multivarious/opt) . optimization
 
 To minimize a function of multiple variables subject to a set of inequality constraints:
 minimize _f_(**_v_**) such that **_g_**(**_v_**) < **0**, where
@@ -101,7 +101,7 @@ _f_(**_v_**) is a scalar-valued objective function, and
 | **ors**      | Optimized Random Search          |
 | **sqp**      | Sequential Quadratic Programming |
 
-## rvs . random variables
+## [rvs](https://github.com/hpgavin/multivarious/tree/main/multivarious/rvs) . random variables
 
 To provide the probability density function, the cumulative distribution function, the inverse cumulative distribution function, and correlated random samples of various probabiity distributions.  
 methods: distribution.pdf(), distribution.cdf(), distribution.inv(), distribution.rnd()
@@ -126,7 +126,7 @@ methods: distribution.pdf(), distribution.cdf(), distribution.inv(), distributio
 | **triangular**       | [triangular](http://en.wikipedia.org/wiki/Triangular_distribution)                                  |
 | **uniform**          | [uniform](http://en.wikipedia.org/wiki/Uniform_distribution_(continuous))                           |
 
-## utl . utility functions
+## [utl](https://github.com/hpgavin/multivarious/tree/main/multivarious/utl) . utility functions
 
 To set hyperparameters and plot results of multivarious computations. 
 
