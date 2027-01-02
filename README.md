@@ -3,7 +3,7 @@
 </p>
 
 **What tools are needed to address your question?**   
-Integrated and interoperable tools can provide a robust framework, enabling clean and systematic workflows to effectively solve complex problems.
+A robust framework assembled from integrated and interoperable tools can enable clean and systematic workflows to effectively solve complex problems.
 
 **Multivarious** is a curated collection of interpretable implementations of mathematical methods for multivariate computing with integrated data visualization. Modules cover optimization, data modeling, random variables, signal processing, linear systems, and differential equations.
 
