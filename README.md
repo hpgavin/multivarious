@@ -2,15 +2,14 @@
   <img src="assets/multivarious-logos.gif" alt="multivarious logos" width="320">
 </p>
 
-What tools could help answer your question? 
+**What tools can answer your question?**<br>
+Integration and interoperability enable tools that work well together to solve complex problems effectively.
 
-Tools that work well together can effectively solve complex problems.
+**Multivarious** is a curated collection of interpretable implementations of numerical methods for multivariate computing and data visualization. Modules cover optimization, curve fitting, random variables, signal processing, linear systems, and differential equations.
 
-Multivarious is an integrated collection of interpretable implementations of numerical methods for multivariate computing and data visualization.   The modules cover optimization, curve fitting, random variables, signal processing, linear systems, and differential equations.
+The algorithms and code have evolved over decades to support engineering teaching and research. The code is written to be read.
 
-The algorithms and code have evolved over decades in support of engineering teaching and research.  The code is written to be read.
-
-This repository is continuously improving and expanding.  Updates to this README may lead or lag the revision and addition of code. 
+This repository is continuously improving and expanding. Please note that updates to this README may lead or lag behind the revision and addition of code.
 
 Stay tuned and keep pulling!!! 
 
