@@ -7,7 +7,7 @@ Integrated and interoperable tools can provide a robust framework, enabling clea
 
 **Multivarious** is a curated collection of interpretable implementations of mathematical methods for multivariate computing with integrated data visualization. Modules cover optimization, curve fitting, random variables, signal processing, linear systems, and differential equations.
 
-The algorithms and code have evolved over decades to support research and teaching of engineering analysis and design. The code is written to be read.
+These algorithms and codes have evolved over decades to support research and teaching of engineering analysis and design. The code is written to be read.
 
 This repository is continuously improving and expanding. Please note that updates to this README may lead or lag behind the revision or addition of code.
 
