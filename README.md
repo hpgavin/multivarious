@@ -2,10 +2,10 @@
   <img src="assets/multivarious-logos.gif" alt="multivarious logos" width="320">
 </p>
 
-**What tools can answer your question?**   
+**What tools are needed to address your question?**   
 Integrated and interoperable tools can provide a robust framework, enabling clean and systematic workflows to effectively solve complex problems.
 
-**Multivarious** is a curated collection of interpretable implementations of mathematical methods for multivariate computing and data visualization. Modules cover optimization, curve fitting, random variables, signal processing, linear systems, and differential equations.
+**Multivarious** is a curated collection of interpretable implementations of mathematical methods for multivariate computing with integrated data visualization. Modules cover optimization, curve fitting, random variables, signal processing, linear systems, and differential equations.
 
 The algorithms and code have evolved over decades to support engineering teaching and research. The code is written to be read.
 
@@ -60,7 +60,7 @@ and corresponding system outputs, **_y_** = **_C x_** + **_D u_**
 | **con2dis**       | a discrete time LTI system from a continuous time LTI system               |
 | **damp**          | natural frequencies and damping ratios of a dynamics matrix                |
 | **dis2con**       | a continuous time LTI system from a discrete time LTI system               |
-| **dliap**         | wrapper for the SciPy Sylvester equation (and Lyapunov equation) solver    |
+| **dliap**         | wrapper for the ScyPi Sylvester equation (and Lyapunov equation) solver    |
 | **dlsym**         | the response of a discrete time LTI system                                 |
 | **kalman_decomp** | Kalman canonical form from an LTI state-space realization                  |
 | **liap**          | wrapper for the ScyPi Sylvester equation (and Lyapunov equation) solver    |
@@ -212,4 +212,18 @@ C. Verify that VS Code has access to the multivarious library.
    >>> import multivarious
    ```
    If this message ... `ModuleNotFoundError: No module named 'multivarious'` ... does not appear, you have installed `multivarious` correctly.
+
+
+<!--
+Why Multivarious?
+
+While standard libraries like SciPy provide robust general-purpose tools, they often lack integrated solutions for complex, constrained, or geometric problems. Multivarious fills these gaps with modules designed to work together:
+
+*   Constrained Dynamics: Unlike scipy.integrate.solve_ivp, which ignores state constraints, Multivarious provides solvers for dynamical systems that natively enforce manifold constraints (e.g., keeping states on a sphere or within a specific geometric subspace).
+*   Advanced Optimization: While SciPy offers SLSQP, Multivarious includes specialized solvers for Sequential Quadratic Programming (SQP) and other advanced methods, offering better performance and robustness for complex, non-convex problems.
+*   Block Matrix Structures: Multivarious provides native support for block Hankel and block Toeplitz matrices, essential for multivariate time series analysis and system identification, which are not directly supported by SciPy’s scalar matrix functions.
+*   Flexible Curve Fitting: Beyond standard polynomial fitting, Multivarious supports power polynomial fitting with arbitrary exponents, allowing for more accurate modeling of physical systems where integer powers are insufficient.
+*   System Decomposition: Multivarious includes tools for Kalman canonical decomposition, enabling users to analyze the controllability and observability of LTI systems directly, a feature not available in SciPy or the standard control toolbox.
+-->
+
 
