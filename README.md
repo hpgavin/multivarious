@@ -2,9 +2,9 @@
   <img src="assets/multivarious-logos.gif" alt="multivarious logos" width="320">
 </p>
 
-What tools does your question need? 
+What tools could help answer your question? 
 
-Complex problems are easier to solve with tools that are designed to work well together. 
+Tools that work well together can effectively solve complex problems.
 
 Multivarious is an integrated collection of interpretable implementations of numerical methods for multivariate computing and data visualization.   The modules cover optimization, curve fitting, random variables, signal processing, linear systems, and differential equations.
 
