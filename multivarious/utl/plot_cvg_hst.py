@@ -202,6 +202,10 @@ def plot_cvg_hst(cvg_hst, v_opt, opts=[1,np.nan,np.nan,np.nan], fig_num=1000, cl
             for i in range(n):
                 plt.plot(fc, var_vals[i, :], color=clr[i])
                 plt.plot(fc[not_ok], var_vals[i, not_ok], 'or', markersize=2)
+
+        # Label final values
+        for i in range(n):
+            plt.text(fc[-1] * 1.02, var_vals[i, -1], f'{i+1}', fontsize=10)
         
         plt.ylabel('variables')
         plt.grid(True, alpha=0.3)

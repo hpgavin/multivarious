@@ -78,7 +78,7 @@ def test_l1_basic():
     
     # Create plots
     format_plot(font_size=15, line_width=3, marker_size=9)
-    plot_l1(B, c, y, cvg_hst, alpha_final, w, fig_num=1, save_plots=False)
+    plot_l1(B, c, y, cvg_hst, alpha_final, w, fig_num=1000, save_plots=False)
     
     return c, cvg_hst
 
@@ -105,7 +105,7 @@ def test_l1_comparison():
     w = 1.0
     
     plt.ion()  # plot interactive mode on
-    plt.figure(figsize=(14, 10))
+    plt.figure(figsize=(10, 8))
     
     for idx, alpha in enumerate(alphas):
         print(f"\nTesting α = {alpha}")
@@ -155,7 +155,7 @@ def test_l1_weighting():
     # Test with and without weighting
     weights = [0.0, 0.5, 1.0, 2.0]
     
-    plt.figure(figsize=(14, 10))
+    plt.figure(figsize=(10, 8))
     
     for idx, w in enumerate(weights):
         print(f"\nTesting w = {w}")

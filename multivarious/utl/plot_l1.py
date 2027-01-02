@@ -82,7 +82,7 @@ def plot_l1(B, c, y, cvg_hst, alfa, w, fig_num=10, save_plots=False, var_name=No
     vn = var_name or ''
     # Figure 1: Coefficient Comparison
     if fig_num > 9:
-        plt.figure(fig_num, figsize=(10, 6))
+        plt.figure(fig_num, figsize=(10, 5))
         plt.clf()
         
         indices = np.arange(1, n + 1)
@@ -98,7 +98,7 @@ def plot_l1(B, c, y, cvg_hst, alfa, w, fig_num=10, save_plots=False, var_name=No
         
     # Figure 2: Data Fit Comparison
     if fig_num > 99:
-        plt.figure(fig_num + 1, figsize=(10, 6))
+        plt.figure(fig_num + 1, figsize=(10, 5))
         plt.clf()
         
         t = np.arange(1, m + 1)
@@ -114,7 +114,7 @@ def plot_l1(B, c, y, cvg_hst, alfa, w, fig_num=10, save_plots=False, var_name=No
         
     # Figure 3: Convergence History
     if fig_num > 999:
-        plt.figure(fig_num + 2, figsize=(10, 6))
+        plt.figure(fig_num + 2, figsize=(10, 8))
         plt.clf()
         
         y_labels = ['$c$', '$p$', '$q$', '$\\mu$', '$\\nu$',  '$L_2$ error'] # '$\\alpha$'
