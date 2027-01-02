@@ -5,9 +5,7 @@
 **What tools are needed to address your question?**   
 A robust framework assembled from integrated and interoperable tools can enable clean and systematic workflows to effectively solve complex problems.
 
-**Multivarious** is a curated collection of interpretable implementations of mathematical methods for multivariate computing with integrated data visualization. Modules cover optimization, data modeling, random variables, signal processing, linear systems, and differential equations.
-
-These algorithms and codes have evolved over decades to support research and teaching of engineering analysis and design. The code is written to be read.
+**Multivarious** is a curated collection of interpretable implementations of mathematical methods for multivariate computing with integrated data visualization. Modules cover optimization, data modeling, random variables, signal processing, linear systems, and differential equations.  These algorithms and codes have evolved over decades to support research and teaching of engineering analysis and design. The code is written to be read.
 
 This repository is continuously improving and expanding. Please note that updates to this README may lead or lag behind the revision or addition of code.
 
