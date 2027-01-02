@@ -8,6 +8,7 @@ graft examples
 
 # Include doc/ directories that live inside the package subfolders
 graft multivarious/dsp/doc
+graft multivarious/fit/doc
 graft multivarious/lti/doc
 graft multivarious/ode/doc
 graft multivarious/opt/doc

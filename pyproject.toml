@@ -6,14 +6,14 @@ build-backend = "setuptools.build_meta"
 name = "multivarious"
 version = "1.5.4"
 description = """
-A Python package for various multivariable computations in digital signal processing, linear time-invariant systems, optimization, ordinary differential equations, and random variables.
+A Python package for various multivariable computations in digital signal processing, model fitting, linear time-invariant systems, optimization, ordinary differential equations, and random variables.
 """
 readme = "README.md"
 authors = [
   { name = "Henri P Gavin" }
 ]
 requires-python = ">=3.8"
-keywords = ["digital-signal-processing", "linear-time-invariant-systems", "optimization", "ordinary-differential-equations", "random-variables", "engineering"]
+keywords = ["digital-signal-processing", "model-fitting", "linear-time-invariant-systems", "optimization", "ordinary-differential-equations", "random-variables", "engineering"]
 license = { text = "MIT" }
 
 # Add runtime dependencies here only if needed:

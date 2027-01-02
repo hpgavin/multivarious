@@ -2,6 +2,7 @@
 multivarious: a package of multivariable tools for computations in: 
 
 * digital signal processing (dsp),
+* model fitting (fit), 
 * linear time invariant systems (lti), 
 * ordinary differential equations (ode),
 * numerical optimization (opt), 
@@ -15,12 +16,12 @@ users can either call the function via the package directly :
     m.lti.lsym(A, B, C, D, t, u)
 
 ... or import the function callable directly from the package-level namespace
-    import multivarious as m
-    from m.lti import lsym
+
+    from multivarious.lti import lsym
 
     y = lsym(A, B, C, D, t, u)
 
-This top-level import will bind the subpackage modules (dsp, lti, ode, opt, rvs, utl)
+This top-level import will bind the subpackage modules (dsp, fit, lti, ode, opt, rvs, utl)
 onto the package object so the `m.<subpkg>.<callable>` style works.
 """
 # multivarious/__init.py__
